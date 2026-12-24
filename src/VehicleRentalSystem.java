@@ -6,7 +6,7 @@ public class VehicleRentalSystem {
 		String vehcileType;
 		
 		Scanner scn = new Scanner(System.in);
-		
+		Vehicle selectedVehicle = null;
 		
 		ArrayList<Vehicle> vehicles = new ArrayList<>();
 		ArrayList<Rental> rentals = new ArrayList<>();
@@ -150,7 +150,7 @@ public class VehicleRentalSystem {
 	    	
 	    	boolean isvID = false;
 	    	boolean isRented = false;
-	    	Vehicle selectedVehicle = null;
+	    	
 	    	
 	    	//validation-1
 	    	for(int i = 0; i < vehicles.size(); i++) {
@@ -167,31 +167,107 @@ public class VehicleRentalSystem {
 	    	        isRented = true;
 	    	    }
 	    	}
-	    	
-	    	if(rdays<=0) {
+	    	if(isvID!=true && selectedVehicle == null ) {
+	    		System.out.println("Invalid ID..!");
+	    	}
+	    	else if(isRented==true) {
+	    		System.out.println("The Vehicle is Rented..");
+	    	}
+	    	else if(rdays<=0) {
 	    		System.out.println("Number of rental days must be greater than 0");
 	    	}
+	    	else {
+		    	Customer cus = new Customer(customerID, customerName, customerNo);
+		        customers.add(cus);
+		        
+		    	Rental ren = new Rental(vID, cus, selectedVehicle, rdays);
+	
+		    	rentals.add(ren);
+	
+		    	selectedVehicle.setavailability(false);
+	
+//		    	for(int i = 0; i < vehicles.size(); i++) {
+		    		 
+		    		ren.displayRentalDetails();
+		    		
+		    	    System.out.println();
+//		    	}
 	    	
-	    	Customer cus = new Customer(customerID, customerName, customerNo);
-	        customers.add(cus);
-	        
-	    	Rental ren = new Rental(vID, cus, selectedVehicle, rdays);
-
-	    	rentals.add(ren);
-
-	    	selectedVehicle.setavailability(false);
-
-	    	for(int i = 0; i < vehicles.size(); i++) {
-	    		 
-	    		ren.displayRentalDetails();
-	    		
-	    	    System.out.println();
 	    	}
-	    	
-	    	
 	    	
 	    	
 	    	break;
+	    	
+            case 5:
+	 	    	boolean isRetrunVID=false;
+		    	
+		    	System.out.println("Enter Vehicle ID : ");
+		    	String returnVID = scn.nextLine();
+		    	
+		    	for(int i = 0; i < vehicles.size(); i++) {
+			    	if(vehicles.get(i).getvehicleID().equals(returnVID)) {
+			    	    selectedVehicle = vehicles.get(i);
+			    	    isRetrunVID = true;
+			    	    break;
+			    	}
+		    	}
+		    	if(isRetrunVID!=true){
+		    		System.out.println("Invald ID");
+		    		
+		    	}
+		    	else if(selectedVehicle.getavailability()==true) {
+		    		System.out.println("The Vehicle was not rented..!");
+		    	}
+		    	else if(selectedVehicle.getavailability()!=true) {
+		    		selectedVehicle.setavailability(true);
+		    		System.out.println("The Vehicle has been Returned..!");
+		    	}
+		    	
+	    	
+	    	break;
+	    	
+            case 6:
+            	System.out.println("Enter Vehicle ID : ");
+            	String calcuVID = scn.nextLine();
+            	
+            	System.out.println("Enter No of Rental Days : ");
+    	    	int rentDays=scn.nextInt();
+    	    	scn.nextLine();
+    	    	
+    	    	boolean isviD = false;
+    	    	boolean isthisRented = false;
+    	    	
+    	    	
+    	    	//validation-1
+    	    	for(int i = 0; i < vehicles.size(); i++) {
+    		    	if(vehicles.get(i).getvehicleID().equals(calcuVID)) {
+    		    	    selectedVehicle = vehicles.get(i);
+    		    	    isviD = true;
+    		    	    break;
+    		    	}
+    	    	}
+    	    	
+    	    	//validation-2
+    	    	if(selectedVehicle != null) {
+    	    	    if(!selectedVehicle.getavailability()) {
+    	    	        isthisRented = true;
+    	    	    }
+    	    	}
+    	    	if(isviD!=true && selectedVehicle == null ) {
+    	    		System.out.println("Invalid ID..!");
+    	    	}
+    	    	else if(isthisRented==true) {
+    	    		System.out.println("The Vehicle is Rented..");
+    	    	}
+    	    	else if(rentDays<=0) {
+    	    		System.out.println("Number of rental days must be greater than 0");
+    	    	}
+    	    	else {
+    		    		System.out.println("Final Rental Cost : "+selectedVehicle.calculateRentalCost(rentDays));
+    		    	    System.out.println();
+    		    	 }
+            	
+            break;	
 	    	
 
 	    default:
@@ -201,9 +277,9 @@ public class VehicleRentalSystem {
 		}while(ch!=7);
 		
 		
+		System.out.println("Thank you..! Have a nice day..!");
 		
 		
 		
-		
-}
+  }
 }
